@@ -31,7 +31,8 @@ precmd_functions+=(_set_win_title)
 
 # looks like zshaddhistory hook run before the preexec hook (?).
 zshaddhistory() {
-  # prevent non-exist command to be inserted into history file.
+  # prevent non-exist command to be inserted into history (internal history in
+  # each interactive shell or history file).
   # ref: https://superuser.com/a/902508
   local j=1
 
@@ -39,11 +40,13 @@ zshaddhistory() {
   # title='anu' campv
   #
   # the example above will be split into `title='anu'` and `campv`.
-  while ([[ ${${(z)1}[$j]} == *=* ]]) {
+  while ([[ "${${(z)1}[$j]}" == *=* ]]) {
     ((j++))
   }
 
-  command -v ${${(z)1}[$j]} >/dev/null || return 1
+  [[ "$(type ${${(z)1}[$j]})" != *(alias|function)* ]] || return 1
+
+  command -v "${${(z)1}[$j]}" >/dev/null || return 1
 }
 
 preexec() {
@@ -75,7 +78,7 @@ ZLE_REMOVE_SUFFIX_CHARS=$' \t\n;'
 # history
 HISTSIZE=1000000 # add some buffer for commands in HISTORY_IGNORE.
 SAVEHIST=100000
-HISTORY_IGNORE='(cd|cd ..*|cd -|echo *|printf *|unset *|clear|less *|ls|ls *|command -v *|man *|vim|vim *|tmux|tmux a|which *|which-command *|mkdir *|cp *|mv *|rm *|cal|cal *|nmtui|bash|dash|dash -E|[1-9]|nnn|n|sx|d|qwe|sd|da|ds|sc|cs|zxc|sdfa *|sdfc|sdfc *|sdfd|sdfd *|sdfs|sdfs *|sdfp|sdfp *|sdfpl|sdfl|sdfl *|cpu|mem|kj|nmls|nmco *|nmdc *|gss|gd|gaf|gp|gp *|gpf|ggp|ggpd|nj|gch *|gchf|gco|gct|ggl|ggl *|gl|gl *|glg|gld|gfc|gmt|gurm|gres|gres *|grebs|grebs *|greb *|gf|gf *|gfp|gfp *|gwl|gwa|gwr|gwc|gst|gst *|gstu|gstp|gstf|gstl|gcd|gcb *|gmv *|gcl *|gcf|gb|gb *|gbm *|grm *|grmc *|gra *|gru *|grs *|grv|reload|reset|exit)'
+HISTORY_IGNORE='(cd|cd ..*|cd -|echo *|printf *|unset *|clear|less *|ls|ls *|command -v *|man *|vim|vim *|tmux|tmux a|which *|mkdir *|cp *|mv *|rm *|cal|cal *|nmtui|bash|dash|dash -E|nnn|sx|reset|exit)'
 # create .local/state directory if it doesn't exist
 # parameter expansion: https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html
 # XDG_STATE_HOME explanation:
