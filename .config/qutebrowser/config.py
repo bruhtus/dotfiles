@@ -91,6 +91,7 @@ c.url.searchengines = {
     'DEFAULT': 'https://4get.ca/web?nsfw=no&scraper=startpage&s={}',
     '!g': 'https://google.com/search?udm=14&q={}',
     '!s': 'https://opnxng.com/search?q={}',
+    '!m': 'https://marginalia-search.com/search?query={}',
 }
 c.url.start_pages = 'qute://start'
 c.url.yank_ignored_parameters = [
