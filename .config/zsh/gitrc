@@ -198,7 +198,8 @@ gl() {
 	local git_show='git show --color=always --format=fuller --numstat -p {1}'
 	local git_log='git log --color=never --date=short --format="%C(auto)%h%x20%cd%x20%x20%s%d"'
 
-	while getopts :b: option; do
+	local target_branch target_file
+	while getopts :b:f: option; do
 		case "$option" in
 			b)
 				git check-ref-format --branch "$OPTARG" >/dev/null || return "$?"
@@ -206,9 +207,27 @@ gl() {
 					echo 'Git branch not found'
 					return 1
 				}
-				git_log="$git_log $OPTARG.."
+				target_branch="$OPTARG.."
+				;;
+			f)
+				target_file="$OPTARG"
+				;;
+			:)
+				echo "Option -$OPTARG requires an argument"
+				return 1
+				;;
+			?)
+				echo 'Usage: gl [-b <target-branch>] [-f <file>]'
+				return 1
+				;;
 		esac
 	done
+
+	# the order of arguments is important here. we need to put the target branch
+	# first, and then the target file.
+	# another limitation of this approach is that we can only provide one target.
+	[ -z "$target_branch" ] || git_log="$git_log $target_branch"
+	[ -z "$target_file" ] || git_log="$git_log -- $target_file"
 
 	FZF_DEFAULT_COMMAND="$git_log"\
 		fzf \
