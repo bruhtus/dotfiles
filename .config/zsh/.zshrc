@@ -78,7 +78,7 @@ ZLE_REMOVE_SUFFIX_CHARS=$' \t\n;'
 # history
 HISTSIZE=1000000 # add some buffer for commands in HISTORY_IGNORE.
 SAVEHIST=100000
-HISTORY_IGNORE='(cd|cd *|echo *|printf *|unset *|clear|less *|ls|ls *|command -v *|man *|pwd|pwd *|fg|fg *|bg|bg *|jobs|jobs *|vim|vim *|tmux|tmux a|which *|type *|mkdir *|cp *|mv *|rm *|cal|cal *|nmtui|bash|dash|dash -E|nnn|sx|reset|exit)'
+HISTORY_IGNORE='(cd|cd *|echo *|printf *|unset *|clear|less *|ls|ls *|command *|man *|pwd|pwd *|fg|fg *|bg|bg *|jobs|jobs *|vim|vim *|tmux|tmux a|which *|type *|mkdir *|cp *|mv *|rm *|cal|cal *|nmtui|bash|dash|dash -E|nnn|sx|reset|exit)'
 # create .local/state directory if it doesn't exist
 # parameter expansion: https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html
 # XDG_STATE_HOME explanation:
