@@ -152,7 +152,7 @@ function! s:use_editorconfig() abort
     command! EditorconfigReload call editorconfig#init()
   endif
 
-  return
+  return b:editorconfig_enabled
 endfunction
 
 " automatically setlocal expandtab and tabstop depending on
