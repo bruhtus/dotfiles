@@ -106,6 +106,7 @@ call s:hi('LineNr', s:none, s:none, s:fg_2, s:none)
 call s:hi('LineNrAbove', s:none, s:none, s:fg_1, s:none)
 call s:hi('MatchParen', s:none, s:none, s:br_cyan, s:none)
 call s:hi('NonText', s:nocombine, s:none, s:fg_1, s:none)
+call s:hi('SpecialKey', s:nocombine, s:none, s:bg, s:none)
 call s:hi('Normal', s:nocombine, s:bg, s:fg_2, s:none)
 call s:hi('SignColumn', s:none, s:none, s:none, s:none)
 call s:hi('Search', s:none, s:br_magenta, s:fg_3, s:none)
@@ -130,7 +131,6 @@ hi! link LineNrBelow LineNrAbove
 hi! link MoreMsg WarningMsg
 hi! link PopupNotification WarningMsg
 hi! link Question WarningMsg
-hi! link SpecialKey NonText
 hi! link ModeMsg Normal
 hi! link Terminal Normal
 
