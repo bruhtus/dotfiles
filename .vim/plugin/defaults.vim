@@ -97,7 +97,7 @@ function! s:no_set_indent() abort
     return 1
   endif
 
-  if &ft =~# '^git\|^netrw'
+  if &ft =~# '^git\|^netrw\|^fzf'
     return 1
   endif
 endfunction
