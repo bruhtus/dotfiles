@@ -144,10 +144,11 @@ function! s:ApplyEditorConfig(config) abort
     let [&l:ts, &l:et] = [l:pairs.tab_width, 0]
   endif
 
-  if get(l:pairs, 'trim_trailing_whitespace', '') =~? '^true$'
+  let l:trim_trailing_whitespace = get(l:pairs, 'trim_trailing_whitespace', '')
+  if l:trim_trailing_whitespace =~? '^true$'
     " check plugin/trim-whitespace.vim
     let b:trim_trailing_whitespace = 1
-  else
+  elseif l:trim_trailing_whitespace =~? '^false$'
     let b:trim_trailing_whitespace = 0
   endif
 endfunction
