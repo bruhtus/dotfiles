@@ -22,6 +22,7 @@ function! enable#fzf#init()
     " move preview half page-up/down using ctrl-p/n
     " ctrl-b/f useful to move the cursor to the left/right
     let $FZF_DEFAULT_OPTS = "--reverse" .
+          \ " --cycle" .
           \ " --bind ctrl-n:preview-half-page-down,ctrl-p:preview-half-page-up" .
           \ " --bind ctrl-g:'execute(less -c -i --incsearch --search-options=W -g {})'"
 
