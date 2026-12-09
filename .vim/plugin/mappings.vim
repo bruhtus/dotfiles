@@ -303,7 +303,6 @@ nnoremap cd :keeppatterns s/<C-r><C-w>//gc<C-r>=setcmdpos(getcmdpos()-3)[1]<CR>
 nnoremap cD :keeppatterns s/<C-r><C-a>//gc<C-r>=setcmdpos(getcmdpos()-3)[1]<CR>
 
 " delete below or above current line but exclude the current line
-" TODO: make operator pending mapping for K and J
 nnoremap <silent> dK :<C-u>exe "k' <Bar> -" . v:count1 . ',-1d_'<CR>g``
 nnoremap <silent> dJ :<C-u>exe "k' <Bar> +1,+" . v:count1 . 'd_'<CR>g``
 
