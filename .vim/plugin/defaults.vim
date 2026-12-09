@@ -89,15 +89,9 @@ function! s:no_set_indent() abort
   let l:large_file = 100 * 1024 * 1024
 
   " Note: prevent detect and set indent if file size is more than 100 mb
-  if getfsize(expand('<afile>')) >= l:large_file
-    return 1
-  endif
-
-  if @% =~# '^filebeagle\|.*\.csv\|.*\.go'
-    return 1
-  endif
-
-  if &ft =~# '^git\|^netrw\|^fzf'
+  if getfsize(expand('<afile>')) >= l:large_file ||
+        \ @% =~# '^filebeagle\|.*\.csv\|.*\.go' ||
+        \ &ft =~# '^git\|^netrw\|^fzf'
     return 1
   endif
 endfunction
@@ -138,12 +132,8 @@ endfunction
 function! s:use_editorconfig() abort
   " do not use set indent and editorconfig in `fugitive://.*`, `scp://.*`,
   " or any filename that start with `<alphabet>:`.
-  if @% =~# '^\a\+:\|^/tmp/'
-    return
-  endif
-
   " only use editorconfig in normal buffer.
-  if !empty(&buftype)
+  if @% =~# '^\a\+:\|^/tmp/' || !empty(&buftype)
     return
   endif
 
