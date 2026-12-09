@@ -124,27 +124,33 @@ function! s:ApplyEditorConfig(config) abort
   call filter(l:pairs, 'v:val !=? "unset"')
   let b:editorconfig_options = l:pairs
 
-  if get(l:pairs, 'indent_style', '') ==? 'tab'
+  let l:indent_style = get(l:pairs, 'indent_style', '')
+  let l:indent_size = get(l:pairs, 'indent_size', '')
+  let l:trim_trailing_whitespace = get(l:pairs, 'trim_trailing_whitespace', '')
+
+  if l:indent_style ==? 'tab'
     let &l:et = 0
-  elseif get(l:pairs, 'indent_style', '') ==? 'space'
+  elseif l:indent_style ==? 'space'
     let &l:et = 1
   endif
 
   " Note:
   " in case someone drunk and provide indent_style as tab but didn't provide
   " tab_width, and also, to make things worse, provide indent_size as tab.
-  if get(l:pairs, 'indent_size', '') =~? '^tab$'
-        \ && has_key(l:pairs, 'tab_width')
+  if l:indent_size =~? '^tab$' && has_key(l:pairs, 'tab_width')
     let &l:sw = l:pairs.tab_width
-  elseif get(l:pairs, 'indent_size', '') =~? '^[1-9]\d*$'
+  elseif l:indent_size =~? '^[1-9]\d*$'
     let &l:sw = l:pairs.indent_size
+
+    if l:indent_style ==? 'tab'
+      let [&l:ts, &l:et] = [l:pairs.indent_size, 0]
+    endif
   endif
 
   if get(l:pairs, 'tab_width', '') =~? '^[1-9]\d*$'
     let [&l:ts, &l:et] = [l:pairs.tab_width, 0]
   endif
 
-  let l:trim_trailing_whitespace = get(l:pairs, 'trim_trailing_whitespace', '')
   if l:trim_trailing_whitespace =~? '^true$'
     " check plugin/trim-whitespace.vim
     let b:trim_trailing_whitespace = 1
