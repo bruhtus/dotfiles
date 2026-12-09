@@ -58,6 +58,9 @@ function! StatuslineActive() abort
         \ &tabstop == &shiftwidth ? 'ts='.&tabstop.' ' :
         \ 'sw='.&shiftwidth.',ts='.&tabstop.' '}"
 
+  " useful to indicate if there's trailing whitespace in a file or not
+  let l:tws = "%{get(b:, 'trailing_whitespace') ? 'tws,' : ''}"
+
   let l:ses = "%{exists('g:current_possession') ? '[S]' : ''}"
 
   " useful for resolving git merge conflict or using diff more than 2 windows
@@ -83,6 +86,7 @@ function! StatuslineActive() abort
         \ .l:lsp
         "\ .l:git
         \ .' '
+        \ .l:tws
         \ .l:indent
         \ .l:line
 endfunction
