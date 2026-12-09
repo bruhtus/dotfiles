@@ -24,7 +24,6 @@ nnoremap <expr> <silent> <leader>O
 nnoremap <silent> <leader>U :<C-u>call enable#fzf('Lines')<CR>
 
 " change current working directory with fzf (still WIP)
-" TODO:
 " https://sean-warman.medium.com/the-quest-for-the-ultimate-vim-file-browser-e0556f9764dc
 " https://github.com/junegunn/fzf/issues/1750
 " nnoremap <expr> <silent> <leader>f
