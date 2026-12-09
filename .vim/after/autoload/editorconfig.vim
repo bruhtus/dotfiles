@@ -235,7 +235,6 @@ endfunction
 "             " if !empty(b:editorconfig_file) |
 "             " call s:indent_init('[*.md]', 'space') | endif
 "             " Note: still only works for glob pattern.
-"             " TODO: figure out a way to make this work with other editorconfig
 "             " wildcard patterns.
 "             " Note: only initialize autocmd once.
 "             " if !exists('#indent_detection#BufNewFile#' . l:section_indent)
