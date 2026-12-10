@@ -3,8 +3,10 @@
 	startx='startx $XINITRC' \
 	sx='sx sh $XINITRC'
 
-#alias for tmux if in tty
-[ -z $DISPLAY ] && alias tmux='tmux -2'
+#force tmux to use 256 colors in tty
+#ref check substring in POSIX: https://stackoverflow.com/a/8811800
+#ref check if in tty: https://bbs.archlinux.org/viewtopic.php?id=286078
+[ "${TERM#*256}" != "$TERM" ] || alias tmux='tmux -2'
 
 #alias for visudo (use vim instead of vi)
 alias visudo='sudo EDITOR=vim visudo'
