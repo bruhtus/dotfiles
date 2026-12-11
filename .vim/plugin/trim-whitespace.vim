@@ -9,9 +9,9 @@ endfunction
 
 " also check plugin/defaults.vim
 function! s:detect_tws() abort
-  let l:large_file = 100 * 1024 * 1024
+  let l:large_file = 1 * 1024 * 1024
 
-  " prevent detect trailing whitespace if file size is more than 100 mb
+  " prevent detect trailing whitespace if file size is more than 1 mb
   if getfsize(expand('<afile>')) >= l:large_file ||
         \ @% =~# '.*\.csv\|COMMIT_EDITMSG' ||
         \ !empty(&buftype)

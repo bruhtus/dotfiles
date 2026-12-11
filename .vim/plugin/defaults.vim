@@ -86,9 +86,9 @@ if &ruler | set rulerformat=%l:%c%=%P| endif
 set autoindent shiftround smarttab shiftwidth=2 softtabstop=-69
 
 function! s:no_set_indent() abort
-  let l:large_file = 100 * 1024 * 1024
+  let l:large_file = 1 * 1024 * 1024
 
-  " Note: prevent detect and set indent if file size is more than 100 mb
+  " Note: prevent detect and set indent if file size is more than 1 mb
   if getfsize(expand('<afile>')) >= l:large_file ||
         \ @% =~# '.*\.csv\|.*\.go' ||
         \ &ft =~# '^git\|^netrw' ||
