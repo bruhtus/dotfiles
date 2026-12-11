@@ -42,7 +42,7 @@ augroup no_trailing_whitespace
         \   'trim_trailing_whitespace',
         \   get(g:, 'trim_trailing_whitespace', 1)
         \ )
-        \ && !get(b:, 'trailing_whitespace') |
+        \ && !get(b:, 'trailing_whitespace', 1) |
         \   call s:trim_trailing_whitespace() |
         \ endif
 augroup END
