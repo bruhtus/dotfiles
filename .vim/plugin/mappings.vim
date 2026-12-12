@@ -7,26 +7,61 @@
 " xnoremap <expr> <CR> &buftype ==# 'quickfix' ? "\<CR>" :
 "       \ &buftype ==# 'nofile' ? "\<CR>" : ':'
 
-" remap backspace to grep the exact under the cursor word in all files
-" at current working directory
+function! s:grep_word(keyword) abort
+  let l:choice = confirm('Grep in file dir or cwd?',
+        \ "&JFile dir\n&KCwd\n&NCancel", 3)
+  redraw
+
+  if l:choice == 1
+    let l:path = expand('%:p:h')
+  elseif l:choice == 2
+    " do nothing
+  elseif l:choice == 3
+    return
+  endif
+
+  if !empty(a:keyword)
+    echo 'Searching ' . a:keyword . '...'
+
+    " Interpretation:
+    " cgetexpr system('rg --smart-case --hidden -H --line-number -fixed-strings
+    " -w -e ' . shellescape(a:keyword) . ' l:path')
+    execute "cgetexpr system('"
+          \ . &grepprg . " --fixed-strings -w -e ' . shellescape(a:keyword)"
+          \ . (!exists('l:path') ? '' : " . ' " . l:path . "'") . ')'
+
+    redraw!
+
+    if getqflist({'idx': 0}).idx > 0
+      echom 'Found keyword: ' . a:keyword
+      keepalt botright cwindow
+      keepalt wincmd p
+    else
+      echo 'No match: ' . a:keyword
+    endif
+  else
+    echo 'Nothing to grep'
+  endif
+endfunction
+
+" grep the exact under the cursor word in all files at current working
+" directory or file directory
 " Ref: https://gist.github.com/romainl/56f0c28ef953ffc157f36cc495947ab3
 " :grep in vanilla vim not as smooth as neovim, it spit out the output
 " into terminal and need to redraw every time using it.
-nnoremap <silent> <leader><BS> :execute "cgetexpr system('"
-      \ . &grepprg . ' -w -e ' . expand("<cword>") . "')"
-      \ <Bar> keepalt botright cwindow <Bar> keepalt wincmd p<CR>
+nnoremap <silent> <leader>t :<C-u>call <SID>grep_word(expand('<cword>'))<CR>
 
 " Ref: https://stackoverflow.com/q/1533565
 function! s:prev_visual_selection() abort
   return getline("'<")[getpos("'<")[2]-1:getpos("'>")[2]-1]
 endfunction
 
-" remap backspace to grep word in visual selection in all files at current
-" working directory
-" result: execute 'lgetexpr system("grepprg 'visual text'")'
-xnoremap <silent> <leader><BS> :<C-u>execute 'cgetexpr system("'
-      \ . &grepprg . ' -w --fixed-strings -e ' . "'" . <SID>prev_visual_selection() . "'" . '")'
-      \ <Bar> keepalt botright cwindow <Bar> keepalt wincmd p<CR>
+" grep word in visual selection in all files at current working
+" directory or file directory
+" passing result s:prev_visual_selection() directly to prevent problem with
+" keyword with space
+xnoremap <silent> <leader>t :<C-u>execute 'call <SID>grep_word('
+      \ . '<SID>prev_visual_selection())'<CR>
 
 " set ZS to grep word under cursor in current buffer
 nnoremap <silent> ZS :execute 'lvimgrep /\M\<' . expand('<cword>') . '\>/j %' <Bar>
