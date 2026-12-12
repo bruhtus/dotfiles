@@ -17,7 +17,7 @@
 [merge]
 	tool = vimdiff
 [mergetool "vimdiff"]
-	cmd = $EDITOR -d $LOCAL $MERGED $REMOTE -c 'wincmd l'
+	cmd = $VISUAL -d $LOCAL $MERGED $REMOTE -c 'wincmd l'
 [mergetool]
 	keepbackup = false
 [pull]

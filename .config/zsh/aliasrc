@@ -9,7 +9,7 @@
 [ "${TERM#*256}" != "$TERM" ] || alias tmux='tmux -2'
 
 #alias for visudo (use vim instead of vi)
-alias visudo='sudo EDITOR=vim visudo'
+alias visudo='sudo VISUAL=vim visudo'
 
 #display git status
 alias qwe='git-status-checker'

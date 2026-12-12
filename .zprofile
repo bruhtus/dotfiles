@@ -40,6 +40,9 @@ export PATH="$PATH:${XDG_DATA_HOME:-$HOME/.local/share}/go/bin"
 # export BROWSER=lynx
 
 # editor
+# VISUAL is for TUI text editor (e.g. vi, vim)
+# EDITOR is for line-based text editor (e.g. ed, vim -e)
+export VISUAL=vim
 export EDITOR=vim
 
 # fzf
