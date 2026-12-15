@@ -5,6 +5,7 @@ function! possession#init(bang) abort
   endif
 
   let l:session = get(g:, 'current_possession', v:this_session)
+  let l:session_filename = PossessionFilePattern()
 
   try
     if a:bang && filereadable(expand(l:session))
@@ -25,8 +26,19 @@ function! possession#init(bang) abort
       return ''
     elseif !empty(l:session)
       let l:file = l:session
+    elseif empty(l:session) && filereadable(l:session_filename)
+      let l:choice = confirm('Session exist, do you want to replace it?',
+            \ "&Yes\n&No", 2)
+      redraw
+
+      if l:choice == 1
+        let l:file = l:session_filename
+      else
+        echo 'No session created'
+        return ''
+      endif
     else
-      let l:file = PossessionFilePattern()
+      let l:file = l:session_filename
     endif
 
     let g:current_possession = l:file
