@@ -187,6 +187,7 @@ endfunction
 
 function! possession#move() abort
   let renamed = PossessionGitRoot() . '/Session.vim'
+  let session_filename = PossessionFilePattern()
 
   if !exists('g:current_possession')
     echo 'There is no active session'
@@ -194,27 +195,27 @@ function! possession#move() abort
   endif
 
   " Note: from session file in possession dir to Session.vim in current dir.
-  if !filereadable(expand(renamed)) && filereadable(expand(PossessionFilePattern()))
-    call rename(expand(PossessionFilePattern()), expand(renamed))
+  if !filereadable(expand(renamed)) && filereadable(expand(session_filename))
+    call rename(expand(session_filename), expand(renamed))
     let g:current_possession = renamed
     echom 'Tracking session in ' . fnamemodify(g:current_possession, ':~:.')
 
   " Note: from Session.vim in current dir to session file in possession dir.
-  elseif filereadable(expand(renamed)) && !filereadable(expand(PossessionFilePattern()))
-    call rename(expand(renamed), expand(PossessionFilePattern()))
-    let g:current_possession = PossessionFilePattern()
+  elseif filereadable(expand(renamed)) && !filereadable(expand(session_filename))
+    call rename(expand(renamed), expand(session_filename))
+    let g:current_possession = session_filename
     echom 'Tracking session in ' . fnamemodify(g:current_possession, ':~:.')
 
   " Note:
   " from current possession filename in possession dir to current file
   " pattern.
   " useful if we want to change git branch or git root on the go.
-  elseif !filereadable(PossessionFilePattern()) && filereadable(expand(g:current_possession))
-    call rename(expand(g:current_possession), expand(PossessionFilePattern()))
-    let g:current_possession = PossessionFilePattern()
+  elseif !filereadable(session_filename) && filereadable(expand(g:current_possession))
+    call rename(expand(g:current_possession), expand(session_filename))
+    let g:current_possession = session_filename
     echom 'Tracking session in ' . fnamemodify(g:current_possession, ':~:.')
 
-  elseif filereadable(expand(renamed)) && filereadable(expand(PossessionFilePattern()))
+  elseif filereadable(expand(renamed)) && filereadable(expand(session_filename))
     let choice = confirm('Session file exist, replace it?',
           \ "&Yes\n&No", 2)
     if choice == 1
@@ -223,12 +224,12 @@ function! possession#move() abort
             \ "&Current working directory\n&Possession directory\n&Quit", 3)
       if decide == 1
         redraw
-        call rename(expand(renamed), expand(PossessionFilePattern()))
-        let g:current_possession = PossessionFilePattern()
+        call rename(expand(renamed), expand(session_filename))
+        let g:current_possession = session_filename
         echom 'Tracking session in ' . fnamemodify(g:current_possession, ':~:.')
       elseif decide == 2
         redraw
-        call rename(expand(PossessionFilePattern()), expand(renamed))
+        call rename(expand(session_filename), expand(renamed))
         let g:current_possession = renamed
         echom 'Tracking session in ' . fnamemodify(g:current_possession, ':~:.')
       elseif decide == 3
