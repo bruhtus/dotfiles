@@ -13,7 +13,7 @@ function! enable#fugitive_log#normal() abort
     -tab Git log --color=never --date=short --format='%h %cd  %s (%an)%d'
   elseif l:choice == 4
     exe '-tab Git log --color=never --date=short --pretty=format:"%h %cd  %s (%an)%d" -L :'
-          \ . expand('<cword>') . ':' . expand('%:p')
+          \ . shellescape(expand('<cword>')) . ':' . expand('%:p')
   endif
 endfunction
 
