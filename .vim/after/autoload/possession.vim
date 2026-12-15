@@ -47,7 +47,6 @@ function! possession#init(bang) abort
 endfunction
 
 " Ref: minpac/autoload/minpac/impl.vim
-" TODO: need to simplify this
 " Note: change back the `%` to its respective symbol
 function! possession#update_list() abort
   let replace_first_percentage = map(globpath(g:possession_dir, '%*', 0, 1),
