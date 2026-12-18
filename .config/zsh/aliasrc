@@ -170,7 +170,7 @@ campv() {
 	# https://askubuntu.com/a/848390 (choose webcam)
 	# check available webcam: v4l2-ctl --list-devices
 	mpv \
-		--geometry=-10-185 \
+		--geometry=300x300+1615+580 \
 		--autofit=30% \
 		--contrast=-15 \
 		--saturation=-15 \
