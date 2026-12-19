@@ -215,7 +215,7 @@ for_window [instance="campv"] \
 for_window [class="simo-gui"] floating enable, \
   sticky enable, \
   border pixel 10 \
-  move position 1493 px 481 px
+  move position 755 px 960 px
 
 # Set shutdown, restart, and exit i3
 bindsym $mod+plus mode "$mode_system"
