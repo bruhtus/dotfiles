@@ -314,10 +314,22 @@ gwa() {
 }
 
 gwc() {
-	local inside_worktree selected workdir
+	local inside_worktree selected workdir main_worktree
 
 	inside_worktree=$(git rev-parse --is-inside-work-tree) || return "$?"
 	[ "$inside_worktree" = false ] && echo 'Not inside git worktree' && return 1
+
+	# Ref:
+	# https://stackoverflow.com/a/68754000
+	main_worktree="$(git rev-parse --path-format=absolute --git-common-dir)" || return "$?"
+	main_worktree="${main_worktree%/*}"
+
+	# in case i rename the git repo and forgot to update reference in another
+	# worktree repo. so run this every time we are trying to change git worktree.
+	# use exit code 2 so that i can immediately know that this command failed.
+	[ "$PWD" = "$main_worktree" ] && {
+		git worktree repair || return 2
+	}
 
 	workdir="$(pwd)" || return "$?"
 
