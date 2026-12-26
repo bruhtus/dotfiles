@@ -331,6 +331,12 @@ gwc() {
 		git worktree repair || return 2
 	}
 
+	# use `gwc -` to go back to main worktree.
+	[ "$1" = '-' ] && {
+		[ "$PWD" = "$main_worktree" ] || cd "$main_worktree"
+		return
+	}
+
 	workdir="$(pwd)" || return "$?"
 
 	# Ref: https://stackoverflow.com/a/7584479
