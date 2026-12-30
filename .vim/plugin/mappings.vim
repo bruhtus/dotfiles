@@ -151,6 +151,16 @@ cnoremap <C-r><C-d> <C-r>=expand('%:p:h')<CR>
 " use ctrl-r ctrl-e to get the last search path if exist
 cnoremap <C-r><C-e> <C-r>=exists('g:last_search_path') ? g:last_search_path : ''<CR>
 
+" mimic emacs alt-backspace behavior.
+" because we can't mapping alt-backspace directly (termcap didn't exist),
+" use alt-ctrl-h instead.
+" reminder that remapping ctrl-backspace is not possible because the terminal
+" will only register ctrl-h, which is the character for backspace.
+" to check, use `sed -n l` and type the keybinding.
+" Ref: https://vi.stackexchange.com/a/2363/34851
+if !has('nvim') | execute "set <M-C-h>=\e\<C-h>" | endif
+inoremap <silent> <M-C-h> <C-\><C-o>:setl iskeyword-=_<CR><C-w><C-\><C-o>:setl iskeyword<<CR>
+
 " remap Alt-a to append while in insert mode
 " Ref: https://vi.stackexchange.com/a/2363/34851
 if !has('nvim') | execute "set <M-a>=\ea" | endif
