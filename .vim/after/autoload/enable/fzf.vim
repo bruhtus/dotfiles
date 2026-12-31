@@ -28,6 +28,12 @@ function! enable#fzf#init()
 
     let $FZF_PREVIEW_COMMAND = 'cat {}'
 
+    " because we set termcap of alt-v for filebeagle, the builtin terminal
+    " will use the new termcap, and this is causing the fzf mapping alt-v to
+    " not working anymore.
+    " to mitigate that, manually remap alt-v in builtin terminal buffer.
+    tnoremap <M-v> <Esc>v
+
     let g:fzf_action = {
           \ 'ctrl-t': 'tab split',
           \ 'ctrl-x': 'split',
