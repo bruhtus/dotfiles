@@ -428,6 +428,29 @@ nnoremap <leader>a :keeppatterns %s/.*.*\n//c<C-r>=setcmdpos(getcmdpos()-7)[1]<C
 
 nnoremap <leader>v :'<,'>
 
+function! s:grep_inside_visual_selection() abort
+  call inputsave()
+  let l:keyword = input('Vimgrep: ')
+  call inputrestore()
+  redraw
+
+  if !empty(l:keyword)
+    try
+      " \%V to match pattern inside visual selection, check `:h pattern-atoms`
+      " use `ldo` to execute command in location list
+      execute 'lvimgrep /\%V' . l:keyword . '/j %'
+    catch  /^Vim\%((\a\+)\)\=:E480/
+      echo 'No match: ' . l:keyword
+    catch
+      echohl Error | echo v:exception | echohl None
+    endtry
+
+    lwindow
+  endif
+endfunction
+
+xnoremap <silent> <leader>v :<C-u>call <SID>grep_inside_visual_selection()<CR>
+
 " put blank character above and below
 " can use count to add how many blank character to insert
 " it respect `startofline` option, so turn that off if you don't want the
