@@ -36,6 +36,7 @@ add_search 'libgen' 'https://libgen.gl/index.php?req='
 add_search 'annas-archive' 'https://annas-archive.gl/search?q='
 add_search 'welib' 'https://welib.gl/search?q='
 add_search 'zlibrary' 'https://z-library.sk/s/'
+add_search 'thelastshelf' 'https://thelastshelf.org/search/#q='
 
 # Picking a search engine.
 selected=$(
